@@ -52,6 +52,19 @@
     - request: account_id
     - response: account info
 
+- get rooms
+    - only authenticated and authorized client may use this API
+    - request:
+        - limit
+        - offset
+        - order by
+
+    - response: 
+        - list of room infos
+        - limit 
+        - offset
+        - total count
+
 # Room API
 
 - create room
@@ -96,6 +109,21 @@
         - room_id - required
     - response:
         - void
+
+- get room members
+    - only authenticated and authorized client may use this API
+    - only room member may use this API
+    - request:
+        - room id
+        - limit
+        - offset
+        - order by
+    - response: 
+        - list of account infos
+        - limit 
+        - offset
+        - total count
+
 
 - remove members
     - only authenticated and authorized client may use this API
