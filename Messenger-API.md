@@ -40,17 +40,10 @@
     - request: email or username, password
     - response: account id or error
 
-- get session account
+- get account
     - only authenticated and authorized client may use this API
-    - only account owner may use this API
-    - request: void
-    - response:
-        - full account info
-
-- show account
-    - only authenticated and authorized client may use this API
-    - request: account_id
-    - response: account info
+    - request: (optional) id
+    - response: account id
 
 - get rooms
     - only authenticated and authorized client may use this API
