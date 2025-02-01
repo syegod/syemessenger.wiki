@@ -158,6 +158,19 @@
         - limit
         - total count
 
+- get blocked members
+   - only authenticated and authorized client may use this API
+   - only room owner may use this API
+   - request:
+       - limit - optional, if not present limit 50
+       - offset - optional, if not present offset 0
+       - orderBy (ASC / DESC) - optional, if not present DESC
+    - response:
+       - list of account infos
+       - offset
+       - limit
+       - total count
+
 # Message API
 
 - subscribe
