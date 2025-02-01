@@ -47,7 +47,6 @@
 
 - get rooms
     - only authenticated and authorized client may use this API
-    - should return only active rooms (in status active)
     - request:
         - limit
         - offset
