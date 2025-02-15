@@ -174,7 +174,7 @@
 # Message API
 
 - subscribe
-    - get N last messages and then listen to new messages
+    - get N last messages and then listen to new messages (not a part of MVP)
     - only authenticated and authorized client may use this API
     - subscribing to another room automatically unsubscribe from previous
     - only room members may use this API
