@@ -212,7 +212,7 @@ account.
         - from (dd-mm-yyyy HH:MM:SS) - optional
         - to (dd-mm-yyyy HH:MM:SS) - optional
         - timezone (String) - required if from or to is present
-        - keyword (String) - optional, length: min 4 - max 64
+        - keyword (String) - optional, length: min 3 - max 64
         - limit - optional, if not present limit 50
         - offset - optional, if not present offset 0
         - orderBy (ASC / DESC) - optional, if not present DESC
