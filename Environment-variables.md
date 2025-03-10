@@ -6,5 +6,5 @@
 | `dbPassword`                        | `String`  | The database password                      | N/A           |
 | `kafkaBootstrapServers`             | `String`  | Kafka bootstrap servers                    | N/A           |
 | `kafkaConsumerGroup`                | `String`  | Kafka consumer group                       | N/A           |
-| `shouldRunRoomOutboxProcessor`      | `boolean` | Determines if the room outbox processor should run | false           |
+| `shouldRunRoomOutboxProcessor`      | `boolean` | Determines if the room outbox processor should run | `false`           |
 | `roomOutboxProcessorRunDelay`       | `int`     | Delay between room outbox processor runs (in seconds) | `300`         |
