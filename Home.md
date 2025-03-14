@@ -1,2 +1,2 @@
 # Architecture diagram
-![diagram](https://imgur.com/aVpMiro)
+![diagram](https://i.imgur.com/aVpMiro.jpeg)
