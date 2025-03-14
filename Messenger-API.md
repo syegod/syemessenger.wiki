@@ -8,13 +8,6 @@
 
 - name - globally unique
 
-# Account REST API
-
-- confirm account
-    - authentication or authorization is not needed
-    - request: account_id, uuid
-    - response: void or error
-
 # Account API
 
 - create account
