@@ -1,0 +1,1 @@
+To encode and decode messages from Kafka, [SBE](https://github.com/aeron-io/simple-binary-encoding)(Simple Binary Encoding) was used.
