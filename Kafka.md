@@ -2,4 +2,4 @@ In order for messages and membership in rooms to be synchronized, it is necessar
 
 For example, when a user leaves a room, this event is saved to the database. OutboxRoomProcessor runs on one of the servers, which periodically takes this event from the database and sends it to Kafka. All servers that receive this message with the event process it, thereby synchronizing the user's membership in the room.
 
-If Kafka sends not a leave room event (LeavedRoomEvent, RemovedFromRoomEvent or BlockedInRoomEvent), but a message, this message will not only be sent to all subscribers of the room, but also saved in the database as HistoryMessage. The message-history listener is responsible for this. Among all the servers, only one of them will process HistoryMessage events.
+If Kafka sends not a leave room event (LeavedRoomEvent, RemovedFromRoomEvent or BlockedInRoomEvent), but a message, this message will not only be sent to all subscribers of the room, but also saved in the database as HistoryMessage. The message-history listener is responsible for this. Only one of the servers will receive and process these HistoryMessage events.
