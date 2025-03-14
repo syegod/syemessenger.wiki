@@ -1,2 +1,2 @@
 # Architecture diagram
-![diagram](https://imgur.com/a/Pbj29Vi)
+![diagram](https://imgur.com/aVpMiro)
