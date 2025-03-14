@@ -1,6 +1,6 @@
 When working on the project, a TDD approach was used, in which the test environment is written first, and then the production code.
 
-To connect to the server and test the backend application, ClientSdk was used, which encapsulates the connection logic and allows conveniently work with backend services in integration tests. 
+To connect to the server and test the backend application, ClientSdk class was written, which encapsulates the connection logic and allows conveniently work with backend services in integration tests. 
 
 JUnit and Mockito are responsible for integration and mock testing respectively.
 
