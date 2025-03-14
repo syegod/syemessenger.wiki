@@ -1,0 +1,1 @@
+When working on the project, a TDD approach was used, in which the test environment is written first, and then the production code.
