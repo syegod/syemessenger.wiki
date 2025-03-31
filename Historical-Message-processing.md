@@ -1,5 +1,3 @@
-# Ensuring Atomicity and Durability in Historical Message Handling with Kafka
-
 ## Problem:
 To maintain **atomicity** and **durability**, room messages must be saved **only when** they are successfully sent via Kafka, and vice versa. A simple approach of saving to a database and then sending to Kafka can lead to inconsistency if either system fails, leaving us with:
 
