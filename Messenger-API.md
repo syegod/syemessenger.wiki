@@ -1,206 +1,220 @@
 # Account API
 
-- create account
-    - authentication or authorization is not needed
-    - request: username, email, password
-    - response: account info or error
+## Create Account
+- **Authentication/Authorization:** Not required  
+- **Request:**  
+  - `username`
+  - `email`
+  - `password`
+- **Response:**  
+  - Account info or error  
 
-- resend confirmation email
-    - authentication or authorization is not needed
-    - request: email or username, password
-    - response: void or error
+## Resend Confirmation Email
+- **Authentication/Authorization:** Not required  
+- **Request:**  
+  - `email` or `username`
+  - `password`
+- **Response:**  
+  - Void or error  
 
-- update account
-    - only authenticated and authorized client may use this API
-    - after updating email send confirmation again and set account status to NON_CONFIRMED
-    - only account owner may use this API
-    - request: username, email, password
-    - response: account info
+## Update Account
+- **Authentication/Authorization:** Required  
+- **Only the account owner may use this API**  
+- **If email is updated, the account status is set to `NON_CONFIRMED` and a confirmation email is sent again**  
+- **Request:**  
+  - `username`
+  - `email`
+  - `password`
+- **Response:**  
+  - Account info  
 
-- login
-    - authentication or authorization is not needed
-    - only confirmed account can be logged in
-    - request: email or username, password
-    - response: account id or error
+## Login
+- **Authentication/Authorization:** Not required  
+- **Only confirmed accounts can log in**  
+- **Request:**  
+  - `email` or `username`
+  - `password`
+- **Response:**  
+  - Account ID or error  
 
-- get account
-    - only authenticated and authorized client may use this API
-    - request: (optional) id
-    - response: account id
+## Get Account
+- **Authentication/Authorization:** Required  
+- **Request:**  
+  - `(optional) id`
+- **Response:**  
+  - Account ID  
 
-- get rooms
-    - only authenticated and authorized client may use this API
-    - request:
-        - limit
-        - offset
-        - order by
-
-    - response: 
-        - list of room infos
-        - limit 
-        - offset
-        - total count
+## Get Rooms
+- **Authentication/Authorization:** Required  
+- **Request:**  
+  - `limit`
+  - `offset`
+  - `orderBy`
+- **Response:**  
+  - List of room infos  
+  - `limit`  
+  - `offset`  
+  - `totalCount`  
 
 # Room API
 
-- create room
-    - only authenticated and authorized client may use this API
-    - request:
-        - name - required, globally unique
-        - owner_id - required
-        - description - optional, max length 200
-    - response
-        - room info
-        
-- update room
-    - only authenticated and authorized client may use this API
-    - only room owner may use this API
-    - request:
-        - room_id - required
-        - description - required, max length 200
-    - response
-        - room info
+## Create Room
+- **Authentication/Authorization:** Required  
+- **Request:**  
+  - `name` (required, globally unique)  
+  - `owner_id` (required)  
+  - `description` (optional, max length 200)  
+- **Response:**  
+  - Room info  
 
-- get room info
-    - only authenticated and authorized client may use this API
-    - only room members may use this API
-    - request:
-        - room_id - required
-    - response:
-        - room info
+## Update Room
+- **Authentication/Authorization:** Required  
+- **Only room owners may use this API**  
+- **Request:**  
+  - `room_id` (required)  
+  - `description` (required, max length 200)  
+- **Response:**  
+  - Room info  
 
-- join room
-    - only authenticated and authorized client may use this API
-    - only non-blocked account in this room can join
-    - request:
-        - room_name - required
-    - response:
-        - void
+## Get Room Info
+- **Authentication/Authorization:** Required  
+- **Only room members may use this API**  
+- **Request:**  
+  - `room_id` (required)  
+- **Response:**  
+  - Room info  
 
-- leave room
-    - only authenticated and authorized client may use this API
-    - only room members may use this API
-    - if room owner leaves room then room is marked inactive
-    - request:
-        - room_id - required
-    - response:
-        - void
+## Join Room
+- **Authentication/Authorization:** Required  
+- **Only non-blocked accounts in this room can join**  
+- **Request:**  
+  - `room_name` (required)  
+- **Response:**  
+  - Void  
 
-- get room members
-    - only authenticated and authorized client may use this API
-    - only room member may use this API
-    - request:
-        - room id
-        - limit
-        - offset
-        - order by
-    - response: 
-        - list of account infos
-        - limit 
-        - offset
-        - total count
+## Leave Room
+- **Authentication/Authorization:** Required  
+- **Only room members may use this API**  
+- **If room owner leaves, the room is marked inactive**  
+- **Request:**  
+  - `room_id` (required)  
+- **Response:**  
+  - Void  
 
+## Get Room Members
+- **Authentication/Authorization:** Required  
+- **Only room members may use this API**  
+- **Request:**  
+  - `room_id`
+  - `limit`
+  - `offset`
+  - `orderBy`
+- **Response:**  
+  - List of account infos  
+  - `limit`  
+  - `offset`  
+  - `totalCount`  
 
-- remove members
-    - only authenticated and authorized client may use this API
-    - only room owner may use this API
-    - request:
-        - room_id - required
-        - member_ids - required
-    - response:
-        - void
+## Remove Members
+- **Authentication/Authorization:** Required  
+- **Only room owners may use this API**  
+- **Request:**  
+  - `room_id` (required)  
+  - `member_ids` (required)  
+- **Response:**  
+  - Void  
 
-- block members
-    - only authenticated and authorized client may use this API
-    - only room owner may use this API
-    - request:
-        - room_id - required
-        - member_ids - required
-    - response:
-        - void
+## Block Members
+- **Authentication/Authorization:** Required  
+- **Only room owners may use this API**  
+- **Request:**  
+  - `room_id` (required)  
+  - `member_ids` (required)  
+- **Response:**  
+  - Void  
 
-- unblock members
-    - only authenticated and authorized client may use this API
-    - only room owner may use this API
-    - request:
-        - room_id - required
-        - member_ids - required
-    - response:
-        - void
+## Unblock Members
+- **Authentication/Authorization:** Required  
+- **Only room owners may use this API**  
+- **Request:**  
+  - `room_id` (required)  
+  - `member_ids` (required)  
+- **Response:**  
+  - Void  
 
-- list rooms
-    - only authenticated and authorized client may use this API
-    - request:
-        - keyword (String) - optional
-        - limit - optional, if not present limit 50
-        - offset - optional, if not present offset 0
-        - orderBy (ASC / DESC) - optional, if not present DESC
-    - response:
-        - list of room infos
-        - offset
-        - limit
-        - total count
+## List Rooms
+- **Authentication/Authorization:** Required  
+- **Request:**  
+  - `keyword` (optional, string)  
+  - `limit` (optional, default: 50)  
+  - `offset` (optional, default: 0)  
+  - `orderBy` (ASC/DESC, optional, default: DESC)  
+- **Response:**  
+  - List of room infos  
+  - `offset`  
+  - `limit`  
+  - `totalCount`  
 
-- get blocked members
-   - only authenticated and authorized client may use this API
-   - only room owner may use this API
-   - request:
-       - limit - optional, if not present limit 50
-       - offset - optional, if not present offset 0
-       - orderBy (ASC / DESC) - optional, if not present DESC
-    - response:
-       - list of account infos
-       - offset
-       - limit
-       - total count
+## Get Blocked Members
+- **Authentication/Authorization:** Required  
+- **Only room owners may use this API**  
+- **Request:**  
+  - `limit` (optional, default: 50)  
+  - `offset` (optional, default: 0)  
+  - `orderBy` (ASC/DESC, optional, default: DESC)  
+- **Response:**  
+  - List of account infos  
+  - `offset`  
+  - `limit`  
+  - `totalCount`  
 
 # Message API
 
-- subscribe
-    - get N last messages and then listen to new messages (not a part of MVP)
-    - only authenticated and authorized client may use this API
-    - subscribing to another room automatically unsubscribe from previous
-    - only room members may use this API
-    - request:
-        - room_id - required
-    - response stream:
-        - list of messages (snapshot)
-        - end of snapshot
-        - message stream
+## Subscribe
+- **Authentication/Authorization:** Required  
+- **Subscribing to another room automatically unsubscribes from the previous one**  
+- **Only room members may use this API**  
+- **Request:**  
+  - `room_id` (required)  
+- **Response Stream:**  
+  - List of messages (snapshot)  
+  - End of snapshot  
+  - Message stream  
 
-- unsubscribe
-    - only authenticated and authorized client may use this API
-    - only room members may use this API
-    - we should stop receiving any new messages from current message stream
-    - request: void
-    - response: void
+## Unsubscribe
+- **Authentication/Authorization:** Required  
+- **Only room members may use this API**  
+- **Stops receiving any new messages from the current message stream**  
+- **Request:**  
+  - Void  
+- **Response:**  
+  - Void  
 
-- send message
-    - only authenticated and authorized client may use this API
-    - only room members may use this API
-    - request:
-        - message (String) - required
-    - response:
-        - void
+## Send Message
+- **Authentication/Authorization:** Required  
+- **Only room members may use this API**  
+- **Request:**  
+  - `message` (string, required)  
+- **Response:**  
+  - Void  
 
 # Message History API
 
-As a client i want to see historical messages and filter them. Should be allowed to filter only those messages from the rooms, which belongs to my # 
-account. 
+Clients should be able to view and filter historical messages, but only for rooms they belong to.  
 
-- list messages
-    - only authenticated and authorized client may use this API
-    - request:
-        - room - required
-        - from (dd-mm-yyyy HH:MM:SS) - optional
-        - to (dd-mm-yyyy HH:MM:SS) - optional
-        - timezone (String) - required if from or to is present
-        - keyword (String) - optional, length: min 3 - max 64
-        - limit - optional, if not present limit 50
-        - offset - optional, if not present offset 0
-        - orderBy (ASC / DESC) - optional, if not present DESC
-    - response:
-        - list of messages
-        - offset
-        - limit
-        - total count
+## List Messages
+- **Authentication/Authorization:** Required  
+- **Request:**  
+  - `room` (required)  
+  - `from` (optional, `dd-mm-yyyy HH:MM:SS`)  
+  - `to` (optional, `dd-mm-yyyy HH:MM:SS`)  
+  - `timezone` (string, required if `from` or `to` is present)  
+  - `keyword` (optional, min 3 - max 64 chars)  
+  - `limit` (optional, default: 50)  
+  - `offset` (optional, default: 0)  
+  - `orderBy` (ASC/DESC, optional, default: DESC)  
+- **Response:**  
+  - List of messages  
+  - `offset`  
+  - `limit`  
+  - `totalCount`  
