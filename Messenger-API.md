@@ -1,13 +1,3 @@
-# Account:
-
-- username - globally unique, length - [8, 64]
-- email - globally unique, length - [8, 64]
-- password - length - [8, 64]
-
-# Room
-
-- name - globally unique
-
 # Account API
 
 - create account
