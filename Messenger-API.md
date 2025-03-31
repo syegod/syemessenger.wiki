@@ -20,7 +20,6 @@
 ## Update Account
 - **Authentication/Authorization:** Required  
 - **Only the account owner may use this API**  
-- **If email is updated, the account status is set to `NON_CONFIRMED` and a confirmation email is sent again**  
 - **Request:**  
   - `username`
   - `email`
