@@ -1,7 +1,3 @@
-# Outbox Room Processor  
-
-The **Outbox Room Processor** helps solve issues related to multi-server room membership synchronization.  
-
 ## The Problem  
 Synchronizing room membership across multiple servers requires a **consistent, atomic, and durable** approach. The system must ensure that no inconsistencies arise, especially when parts of it become inactive.  
 
