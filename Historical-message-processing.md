@@ -1,21 +1,26 @@
 ## Problem:
-To maintain **atomicity** and **durability**, room messages must be saved **only when** they are successfully sent via Kafka, and vice versa. A simple approach of saving to a database and then sending to Kafka can lead to inconsistency if either system fails, leaving us with:
+To maintain **atomicity** and **durability**, room messages must be saved **only when** they are successfully sent via Kafka, and vice versa. Without this, we risk:
 
 - A message saved to the database but **not delivered to Kafka**.
 - A message delivered to Kafka but **not saved in the database**.
 
-This can cause data inconsistencies and reliability issues.
-
 ## Solution:
-Kafka’s default **"one consumer per partition"** strategy helps ensure reliability:
+We use Kafka with a **"messages"** topic and two consumer groups: **"message-history-group"** and **"messages"**.
 
-- **Partitioning:** Kafka topics are divided into partitions, with each partition having only one consumer at a time.
-- **Consumer Assignment:** Run a **Kafka listener** on each server, ensuring only one server processes and saves the room message at a time.
-- **Failover:** If the consumer server goes down, another server automatically takes over, ensuring continuous message processing.
+1. **Message Flow:** When a client sends a message, it’s published to Kafka’s **"messages"** topic (not directly saved to the database).
+2. **Consumer Groups:**
+   - **"messages"** group broadcasts the message to all subscribed users.
+   - **"message-history-group"** saves the message to the **database**.
+
+This ensures messages are saved to the database **only after** they’ve been successfully delivered via Kafka, maintaining **atomicity** and **durability**.
+
+3. **Kafka’s Partitioning:**
+   - Each partition has **one consumer** at a time.
+   - Kafka listeners on multiple servers handle the message processing, ensuring **automatic failover** if a server fails.
 
 ## Key Benefits:
-1. **Atomicity & Durability:** Ensures messages are either fully processed (saved and delivered) or not at all.
-2. **Automatic Failover:** Kafka ensures the system recovers automatically if a server fails.
-3. **Scalability & Redundancy:** Multiple servers with Kafka listeners improve reliability and scalability.
+1. **Atomicity & Durability:** Ensures messages are either fully processed or not at all.
+2. **Automatic Failover:** Ensures recovery if a server fails.
+3. **Scalability & Redundancy:** Multiple Kafka listeners improve reliability and scalability.
 
-This setup provides a **reliable, fault-tolerant** system for handling room messages, ensuring consistency even in the event of system failures.
+This setup guarantees a **fault-tolerant** system for handling room messages with consistency.
