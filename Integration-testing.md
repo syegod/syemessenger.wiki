@@ -1,7 +1,18 @@
-When working on the project, a TDD approach was used, in which the test environment is written first, and then the production code.
+The project follows a **Test-Driven Development (TDD) approach**, where the **test environment is written first**, followed by the implementation of production code.  
 
-To connect to the server and test the backend application, ClientSdk class was written, which encapsulates the connection logic and allows conveniently work with backend services in integration tests. 
+### Testing Strategy  
 
-JUnit and Mockito are responsible for integration and mock testing respectively.
+- **Integration Testing:** Ensures that different parts of the system work together correctly.  
+- **Mock Testing:** Simulates dependencies to isolate and test individual components.  
 
-Using Docker and testcontainers, a test environment with Postgres and Kafka is set up before all tests are started.
+### Key Components  
+
+- **`ClientSdk` Class** – A dedicated class encapsulating **connection logic**, making it easier to interact with backend services during **integration tests**.  
+- **JUnit & Mockito** –  
+  - **JUnit** is used for writing **integration tests**.  
+  - **Mockito** is used to **mock dependencies** in unit tests, ensuring controlled test conditions.  
+- **Docker & Testcontainers** –  
+  - Before running tests, a **test environment** is automatically set up using **Docker** and **Testcontainers**.  
+  - This environment includes **PostgreSQL** and **Kafka**, ensuring that tests run in an **isolated, production-like setting**.  
+
+This approach guarantees **reliable testing**, **faster debugging**, and a **stable codebase** throughout development.  
