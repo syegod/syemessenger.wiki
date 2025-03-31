@@ -7,7 +7,7 @@
   - `email`
   - `password`
 - **Response:**  
-  - Account info or error  
+  - Account info
 
 ## Resend Confirmation Email
 - **Authentication/Authorization:** Not required  
@@ -15,7 +15,7 @@
   - `email` or `username`
   - `password`
 - **Response:**  
-  - Void or error  
+  - Void
 
 ## Update Account
 - **Authentication/Authorization:** Required  
@@ -35,7 +35,7 @@
   - `email` or `username`
   - `password`
 - **Response:**  
-  - Account ID or error  
+  - Account ID
 
 ## Get Account
 - **Authentication/Authorization:** Required  
