@@ -1,5 +1,14 @@
-In order for messages and membership in rooms to be synchronized, it is necessary to provide inter-server communication. To provide this communication, I used the Kafka message broker together with the Outbox Pattern.
+## Inter-Server Communication for Room Synchronization  
 
-- When a new message comes into the room, it is sent via Kafka to all active servers.
+To ensure that **messages and room memberships** remain synchronized across multiple servers, **inter-server communication** is required.  
 
-- Kafka ensures that events are synchronized between servers. When a user leaves a room, or is kicked or blocked from the room, all active servers receive this event and, if the user is subscribed to the room, remove them from the subscribed list.
+To achieve this, I implemented **Kafka** as a message broker in combination with the **Outbox Pattern**.  
+
+### How It Works  
+
+- When a **new message** is sent to a room, it is **broadcast via Kafka** to all active servers.  
+- Kafka ensures that **events remain synchronized** across servers.  
+- When a **user leaves, is kicked, or is blocked** from a room, all active servers receive this event.  
+- If the user was **subscribed** to the room, they are automatically **removed from the subscribed list** on all servers.  
+
+This approach guarantees **consistent membership management** and **reliable message synchronization** across all servers.  
