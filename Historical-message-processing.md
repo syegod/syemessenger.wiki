@@ -1,4 +1,4 @@
-![msghistory](https://github.com/user-attachments/assets/399d3d09-4859-4aea-a92d-fee68e09f1d1)
+![msghistory](https://github.com/user-attachments/assets/a2fa4855-6b24-4fc8-8726-255b9d139eb1)
 
 ## Problem:
 To maintain **atomicity** and **durability**, room messages must be saved **only when** they are successfully sent via Kafka, and vice versa. Without this, we risk:
